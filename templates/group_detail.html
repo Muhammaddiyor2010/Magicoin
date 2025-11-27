@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="bg-white shadow-lg border border-gray-200 rounded-xl p-6">
+    <div class="mb-6 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-gray-800">
+            Guruh nomi:
+            <span class="text-blue-600">{{ group_detail.name }}</span>
+        </h2>
+    </div>
+
+    <div class="relative overflow-x-auto rounded-xl border bg-gray-50">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-gray-200 text-gray-700 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-4">Ismi</th>
+                    <th class="px-6 py-4">Coinlar</th>
+                    <th class="px-6 py-4">Start Date</th>
+                    <th class="px-6 py-4 text-center">Qo‘shimcha</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in group_detail.students.all %}
+                <tr class="border-b bg-white hover:bg-gray-100 transition">
+                    <td class="px-6 py-4 font-semibold text-gray-800">
+                        {{ student.first_name }}
+                    </td>
+                    <td class="px-6 py-4 font-bold text-green-600">
+                        {{ student.coins.first.amount }}
+                    </td>
+                    <td class="px-6 py-4 text-gray-600">
+                        {{ student.created_at|date:"d.m.Y" }}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        <form
+                            action="{% url 'addcoin' student.id %}"
+                            method="post"
+                            class="flex items-center gap-3"
+                        >
+                            {% csrf_token %}
+                            <input type="hidden" name="guruhid" value="{{ group_detail.id }}" />
+
+                            <select
+                                name="statusplus"
+                                class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400"
+                            >
+                                <option value="0">____</option>
+                                <option value="50">50 To‘lov</option>
+                                <option value="30">30 To‘lov</option>
+                                <option value="10">10 To‘lov</option>
+                                <option value="5">5 To‘lov</option>
+                            </select>
+
+                            <button
+                                type="submit"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg"
+                            >
+                                Qo‘shish
+                            </button>
+
+                            <select
+                                name="statusminus"
+                                class="border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-red-400"
+                            >
+                                <option value="0">_______</option>
+                                <option value="50">Uy ishi qilmagan (30)</option>
+                                <option value="30">Shovqin (50)</option>
+                            </select>
+
+                            <button
+                                type="submit"
+                                class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg"
+                            >
+                                Olib tashlash
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock main %}

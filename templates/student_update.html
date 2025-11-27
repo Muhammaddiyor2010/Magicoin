@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile Update</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+  <div class="min-h-screen py-10 flex justify-center">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl overflow-hidden">
+
+      <!-- Header gradient -->
+      <div class="h-36 bg-gradient-to-r from-blue-600 to-purple-600"></div>
+
+      <!-- Content -->
+      <div class="p-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Left Form Panel -->
+        <div class="bg-gray-50 border rounded-xl p-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <svg class="w-7 h-7 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            Shaxsiy Ma'lumotlar
+          </h2>
+
+          <form method="post" class="space-y-4">
+            {% csrf_token %}
+            
+            <!-- Django form field wrapper override -->
+            <div class="space-y-3 [&_p]:flex [&_p]:flex-col [&_p]:gap-1 [&_label]:text-gray-700 [&_label]:font-medium">
+              {{ form.as_p }}
+            </div>
+
+            <button type="submit"
+                    class="w-full mt-2 bg-blue-600 hover:bg-blue-700 transition text-white font-semibold py-2 rounded-lg shadow text-center">
+              Yangilash
+            </button>
+          </form>
+
+        </div>
+
+        <!-- Right info / optional future section -->
+        <div class="bg-white border rounded-xl p-6 flex flex-col items-center justify-center text-center">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+               class="w-28 h-28 mb-4 opacity-90" alt="avatar"/>
+          <h3 class="text-xl font-bold text-gray-800">Profil Ma'lumotlari</h3>
+          <p class="text-gray-600 mt-2 text-sm leading-relaxed">
+            Profilingizni yangilang va tizimdagi ma'lumotlarni to‘g‘ri saqlang.
+            Ma'lumotlar xavfsiz tarzda himoyalangan.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
+    

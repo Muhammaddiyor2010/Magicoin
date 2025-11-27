@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yhatdan o'tish</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8">
+        <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+            <img src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+                alt="Your Company" class="mx-auto h-12 w-auto" />
+
+            <h2 class="mt-6 text-center text-3xl font-bold tracking-tight text-indigo-700">
+                Ro'yhatdan o'ting
+            </h2>
+        </div>
+
+        <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+            <form action="{% url 'student_login' %}" method="POST" class="space-y-6 bg-white p-8 shadow-md rounded-xl">
+                {% csrf_token %}
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Username</label>
+                    <div class="mt-2">
+                        <input id="email" name="username" type="text" required
+                            class="block outline-none w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 bg-gray-50 text-gray-900 placeholder-gray-400" />
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between">
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                        <a href="#" class="text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                            Forgot password?
+                        </a>
+                    </div>
+                    <div class="mt-2">
+                        <input id="password" name="password" type="password" required
+                            class="block w-full outline-none  rounded-lg border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 px-3 py-2 bg-gray-50 text-gray-900 placeholder-gray-400" />
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit"
+                        class="flex w-full justify-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                        Kirish
+                    </button>
+                </div>
+            </form>
+
+            <p class="mt-6 text-center text-sm text-gray-600">
+                Not a member?
+                <a href="#" class="font-semibold text-indigo-600 hover:text-indigo-500">
+                    Create an account
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

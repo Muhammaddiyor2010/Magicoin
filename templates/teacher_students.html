@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block main %}
+<div
+    class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default"
+>
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead
+            class="text-sm text-body bg-neutral-secondary-soft border-b rounded-base border-default"
+        >
+            <tr>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    guruh nomi
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    o'quvchi soni
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    ochilgan sana
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">kurs</th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    muddat
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for guruh in guruhlar %}
+            <tr class="bg-neutral-primary border-b border-default">
+                <th
+                    scope="row"
+                    class="px-6 py-4 font-medium text-heading whitespace-nowrap"
+                >
+                    <a href="{% url 'group' guruh.id %}" class="text-blue-600 hover:underline">{{guruh.name}}</a>
+                </th>
+                <td class="px-6 py-4">
+                    {{guruh.students.all | length}}
+                </td>
+                <td class="px-6 py-4">{{guruh.created_at}}</td>
+                <td class="px-6 py-4">{{guruh.course.name}}</td>
+                <td class="px-6 py-4">{{guruh.course.muddat}}</td>
+            </tr>
+            {% empty %} hozircha studentlar yo'q {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
